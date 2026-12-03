@@ -1,242 +1,250 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Team | ZOGGGT CARTUN</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews | ZOGGGT CARTUN</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #090d20;
-      color: white;
-    }
-
-    header {
-      text-align: center;
-      padding: 28px 15px;
-      background: linear-gradient(135deg, #171044, #35145c);
-      border-bottom: 2px solid #f5c542;
-    }
-
-    header h1 {
-      color: #ffd34d;
-      font-size: 30px;
-    }
-
-    header p {
-      margin-top: 8px;
-      color: #ddd;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 8px;
-      background: #111832;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-      padding: 8px 10px;
-      border-radius: 7px;
-      background: #25204c;
-    }
-
-    nav a:hover {
-      background: #a56aff;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 65px 18px;
-      background: linear-gradient(135deg, #25105a, #541b73);
-    }
-
-    .hero h2 {
-      color: #ffd34d;
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      line-height: 1.7;
-      color: #eee;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 35px 15px;
-    }
-
-    .section-title {
-      text-align: center;
-      color: #ffd34d;
-      margin-bottom: 25px;
-      font-size: 25px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: #151d39;
-      border: 1px solid #493a75;
-      border-radius: 14px;
-      padding: 24px;
-      text-align: center;
-    }
-
-    .icon {
-      font-size: 45px;
-      margin-bottom: 15px;
-    }
-
-    .card h3 {
-      color: #ffd34d;
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      color: #ddd;
-      line-height: 1.7;
-    }
-
-    .note {
-      text-align: center;
-      color: #bbb;
-      line-height: 1.7;
-      margin-top: 25px;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 18px;
-      padding: 11px 18px;
-      background: linear-gradient(135deg, #f5c542, #ff9e36);
-      color: #171024;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 8px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px 12px;
-      background: #111832;
-      color: #bbb;
-      margin-top: 25px;
-    }
-
-    footer a {
-      color: #ffd34d;
-      text-decoration: none;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#100f20;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#21183c;
+ padding:25px 12px;
+ text-align:center;
+ border-bottom:2px solid #a855f7;
+}
+header h1{color:#d8a5ff}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ padding:14px;
+ background:#111832;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ padding:10px;
+}
+.hero{
+ text-align:center;
+ padding:40px 15px;
+ background:linear-gradient(135deg,#32135b,#17142c);
+}
+.panel{
+ margin:18px 15px;
+ padding:18px;
+ background:#211d35;
+ border:1px solid #4b356a;
+ border-radius:14px;
+}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0 14px;
+ border-radius:8px;
+ border:1px solid #66527f;
+ background:#171426;
+ color:white;
+ font-size:15px;
+}
+textarea{
+ min-height:120px;
+ resize:vertical;
+}
+button{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:9px;
+ background:#a855f7;
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+.review{
+ background:#171426;
+ border:1px solid #4b356a;
+ padding:14px;
+ margin:12px 0;
+ border-radius:10px;
+ overflow-wrap:anywhere;
+}
+.stars{
+ color:#ffd700;
+ font-size:20px;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>🤝 ZOGGGT CARTUN</h1>
-  <p>Our Creative Team</p>
+<h1>🎨 ZOGGGT CARTUN</h1>
+<p>Customer Reviews & Feedback</p>
 </header>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="services.html">Services</a>
-  <a href="studio.html">Studio</a>
-  <a href="animation.html">Animation</a>
-  <a href="academy.html">Academy</a>
-  <a href="ai.html">AI</a>
-  <a href="store.html">Store</a>
-  <a href="team.html">Team</a>
-  <a href="contact.html">Contact</a>
-  <a href="reviews.html">Reviews</a>
+<a href="index.html">🏠 Home</a>
+<a href="academy.html">🎓 Courses</a>
+<a href="store.html">🛒 Shopping</a>
+<a href="ai.html">🤖 AI</a>
+<a href="reviews.html">⭐ Reviews</a>
+<a href="contact.html">📞 Contact</a>
 </nav>
 
-<section class="hero">
-  <h2>🌟 Meet Our Creative Team</h2>
-  <p>
-    Creativity, Technology and Imagination.<br>
-    Working together to build the ZOGGGT CARTUN world.
-  </p>
+<div class="hero">
+<h1>⭐ Customer Reviews</h1>
+<h2>Your Feedback Matters!</h2>
+<p>Share your experience with ZOGGGT CARTUN.</p>
+</div>
+
+<section class="panel">
+
+<h2>✍️ Write Your Review</h2>
+
+<label>Your Name</label>
+<input id="reviewName" maxlength="40"
+placeholder="Enter your name">
+
+<label>Your Review</label>
+<textarea id="reviewText" maxlength="1000"
+placeholder="Write your experience..."></textarea>
+
+<label>Rating</label>
+<select id="reviewRating"
+style="width:100%;padding:12px;border-radius:8px;background:#171426;color:white;margin:8px 0 15px">
+<option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+<option value="4">⭐⭐⭐⭐ - Very Good</option>
+<option value="3">⭐⭐⭐ - Good</option>
+<option value="2">⭐⭐ - Average</option>
+<option value="1">⭐ - Needs Improvement</option>
+</select>
+
+<button onclick="submitReview()">📤 Submit Review</button>
+
+<p id="reviewMessage"></p>
+
 </section>
 
-<main class="container">
-
-  <h2 class="section-title">🚀 Our Departments</h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">🎨</div>
-      <h3>Cartoon Design Team</h3>
-      <p>Focuses on cartoon characters, props, backgrounds and visual design.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🎬</div>
-      <h3>Animation Team</h3>
-      <p>Works on 2D animation concepts, scenes and creative production.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🎓</div>
-      <h3>Academy Team</h3>
-      <p>Develops learning resources for cartoon drawing and animation students.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🤖</div>
-      <h3>AI Development Team</h3>
-      <p>Explores AI tools for storytelling, cartoon ideas and animation assistance.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🛒</div>
-      <h3>Store Management</h3>
-      <p>Organizes cartoon assets, products and online store information.</p>
-    </div>
-
-    <div class="card">
-      <div class="icon">💬</div>
-      <h3>Customer Support</h3>
-      <p>Helps visitors with general questions and website information.</p>
-    </div>
-
-  </div>
-
-  <p class="note">
-    ZOGGGT CARTUN brings creative departments together
-    to support cartoon artists and animation learners.
-  </p>
-
-  <div style="text-align:center;">
-    <a class="btn" href="contact.html">Contact Us</a>
-  </div>
-
-</main>
+<section class="panel">
+<h2>💬 Public Customer Reviews</h2>
+<div id="reviewList"></div>
+</section>
 
 <footer>
-  <p>© 2026 ZOGGGT CARTUN. All Rights Reserved.</p>
-  <p><a href="index.html">Back to Home</a></p>
+<h3>🎨 ZOGGGT CARTUN</h3>
+<p>Thank you for supporting us!</p>
+<p>© 2026 ZOGGGT CARTUN</p>
 </footer>
+
+<script>
+
+const STORAGE_KEY="zoggCartunReviews";
+
+let reviews=[];
+
+try{
+ reviews=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+ if(!Array.isArray(reviews)) reviews=[];
+}catch(e){
+ reviews=[];
+}
+
+function submitReview(){
+
+ const name=document.getElementById("reviewName").value.trim();
+ const review=document.getElementById("reviewText").value.trim();
+ const rating=Number(document.getElementById("reviewRating").value);
+
+ const message=document.getElementById("reviewMessage");
+
+ if(!name||!review){
+  message.textContent="Please enter your name and review.";
+  return;
+ }
+
+ if(!Number.isInteger(rating)||rating<1||rating>5){
+  message.textContent="Please select a valid rating.";
+  return;
+ }
+
+ const newReview={
+  name:name,
+  text:review,
+  rating:rating,
+  date:new Date().toLocaleDateString()
+ };
+
+ reviews.unshift(newReview);
+
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(reviews));
+ }catch(e){
+  message.textContent="Could not save review in this browser.";
+  return;
+ }
+
+ document.getElementById("reviewName").value="";
+ document.getElementById("reviewText").value="";
+ document.getElementById("reviewRating").value="5";
+
+ message.textContent="Thank you! Your review has been saved in this browser.";
+
+ showReviews();
+}
+
+function showReviews(){
+
+ const list=document.getElementById("reviewList");
+ list.innerHTML="";
+
+ if(reviews.length===0){
+  list.textContent="No reviews yet. Be the first to review!";
+  return;
+ }
+
+ reviews.forEach(r=>{
+
+  const card=document.createElement("div");
+  card.className="review";
+
+  const title=document.createElement("h3");
+  title.textContent=r.name;
+
+  const stars=document.createElement("div");
+  stars.className="stars";
+  stars.textContent="★".repeat(r.rating)+"☆".repeat(5-r.rating);
+
+  const text=document.createElement("p");
+  text.textContent=r.text;
+
+  const date=document.createElement("small");
+  date.textContent=r.date;
+
+  card.append(title,stars,text,date);
+  list.appendChild(card);
+
+ });
+}
+
+showReviews();
+
+</script>
 
 </body>
 </html>
