@@ -1,236 +1,211 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Animation Academy | ZOGGGT CARTUN</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animation Courses | ZOGGGT CARTUN</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #090d20;
-      color: white;
-    }
-
-    header {
-      text-align: center;
-      padding: 28px 15px;
-      background: linear-gradient(135deg, #171044, #35145c);
-      border-bottom: 2px solid #f5c542;
-    }
-
-    header h1 {
-      color: #ffd34d;
-      font-size: 30px;
-    }
-
-    header p {
-      margin-top: 8px;
-      color: #ddd;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 8px;
-      background: #111832;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-      padding: 8px 10px;
-      border-radius: 7px;
-      background: #25204c;
-    }
-
-    nav a:hover {
-      background: #a56aff;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 65px 18px;
-      background: linear-gradient(135deg, #25105a, #541b73);
-    }
-
-    .hero h2 {
-      color: #ffd34d;
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      line-height: 1.7;
-      color: #eee;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 35px 15px;
-    }
-
-    .section-title {
-      text-align: center;
-      color: #ffd34d;
-      margin-bottom: 25px;
-      font-size: 25px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: #151d39;
-      border: 1px solid #493a75;
-      border-radius: 14px;
-      padding: 24px;
-      text-align: center;
-    }
-
-    .card h3 {
-      color: #ffd34d;
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      color: #ddd;
-      line-height: 1.7;
-      margin-bottom: 15px;
-    }
-
-    .price {
-      color: #70e6a3;
-      font-size: 22px;
-      font-weight: bold;
-      margin-bottom: 18px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 11px 18px;
-      background: linear-gradient(135deg, #f5c542, #ff9e36);
-      color: #171024;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 8px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px 12px;
-      background: #111832;
-      color: #bbb;
-      margin-top: 25px;
-    }
-
-    footer a {
-      color: #ffd34d;
-      text-decoration: none;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#100f20;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#21183c;
+ padding:25px 12px;
+ text-align:center;
+ border-bottom:2px solid #a855f7;
+}
+header h1{color:#d8a5ff}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ padding:14px;
+ background:#111832;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ padding:10px;
+}
+.hero{
+ text-align:center;
+ padding:40px 15px;
+ background:linear-gradient(135deg,#32135b,#17142c);
+}
+.course{
+ margin:20px 15px;
+ padding:18px;
+ background:#211d35;
+ border:1px solid #4b356a;
+ border-radius:15px;
+}
+.banner{
+ min-height:170px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ border-radius:12px;
+ padding:20px;
+ background:linear-gradient(135deg,#5420a0,#bd328a);
+}
+.banner h2{
+ color:white;
+ font-size:27px;
+}
+.price{
+ color:#7df5b2;
+ font-size:24px;
+ font-weight:bold;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ border:0;
+ border-radius:9px;
+ background:#168b52;
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+ul{line-height:2}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>🎨 ZOGGGT CARTUN</h1>
-  <p>Animation Academy</p>
+<h1>🎨 ZOGGGT CARTUN</h1>
+<p>2D Cartoon & Animation Academy</p>
 </header>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="services.html">Services</a>
-  <a href="studio.html">Studio</a>
-  <a href="animation.html">Animation</a>
-  <a href="academy.html">Academy</a>
-  <a href="ai.html">AI</a>
-  <a href="store.html">Store</a>
-  <a href="team.html">Team</a>
-  <a href="contact.html">Contact</a>
-  <a href="reviews.html">Reviews</a>
+<a href="index.html">🏠 Home</a>
+<a href="academy.html">🎓 Courses</a>
+<a href="store.html">🛒 Shopping</a>
+<a href="ai.html">🤖 AI</a>
+<a href="reviews.html">⭐ Reviews</a>
+<a href="contact.html">📞 Contact</a>
 </nav>
 
-<section class="hero">
-  <h2>🎓 ZOGGGT Animation Academy</h2>
-  <p>
-    Learn Cartoon Drawing and 2D Animation.<br>
-    Start your creative journey with ZOGGGT CARTUN!
-  </p>
+<div class="hero">
+<h1>🎓 ZOGGGT CARTUN Animation Academy</h1>
+<h2>Learn 2D Cartoon Drawing & Animation</h2>
+<p>Start learning and create your own cartoon world!</p>
+</div>
+
+<!-- HUMAN COURSE -->
+
+<section class="course">
+<div class="banner">
+<h2>👨 HUMAN CARTOON COURSE</h2>
+</div>
+
+<h2>Human Cartoon Full Course</h2>
+<p class="price">₹499</p>
+
+<p>Learn to draw and create human cartoon characters step by step.</p>
+
+<ul>
+<li>Human Character Drawing</li>
+<li>Face & Body Drawing</li>
+<li>Different Character Poses</li>
+<li>Cartoon Background</li>
+<li>2D Animation Learning</li>
+</ul>
+
+<button onclick="orderCourse('Human Cartoon Course',499)">
+📲 Order Human Course on WhatsApp
+</button>
 </section>
 
-<main class="container">
+<!-- ANIMAL COURSE -->
 
-  <h2 class="section-title">📚 Our Animation Courses</h2>
+<section class="course">
+<div class="banner" style="background:linear-gradient(135deg,#176c50,#36a6a0)">
+<h2>🐾 ANIMAL ANIMATION COURSE</h2>
+</div>
 
-  <div class="cards">
+<h2>Animal Animation Full Course</h2>
+<p class="price">₹499</p>
 
-    <div class="card">
-      <h3>👨 Human Cartoon Course</h3>
-      <p>Learn human cartoon drawing, character poses and animation.</p>
-      <div class="price">₹499</div>
-      <a class="btn" href="index.html#courseAccess">Course Access</a>
-    </div>
+<p>Learn animal cartoon drawing and animation step by step.</p>
 
-    <div class="card">
-      <h3>🐾 Animal Animation Course</h3>
-      <p>Learn animal character drawing, poses and 2D animation.</p>
-      <div class="price">₹499</div>
-      <a class="btn" href="index.html#courseAccess">Course Access</a>
-    </div>
+<ul>
+<li>Animal Character Drawing</li>
+<li>Animal Face & Body</li>
+<li>Animal Walking Poses</li>
+<li>Animal Running Poses</li>
+<li>2D Animal Animation</li>
+</ul>
 
-    <div class="card">
-      <h3>🎨 Human + Animal Combo</h3>
-      <p>Learn both human cartoon and animal animation lessons.</p>
-      <div class="price">₹799</div>
-      <a class="btn" href="index.html#courseAccess">Course Access</a>
-    </div>
+<button onclick="orderCourse('Animal Animation Course',499)">
+📲 Order Animal Course on WhatsApp
+</button>
+</section>
 
-  </div>
+<!-- COMBO COURSE -->
 
-  <h2 class="section-title" style="margin-top:45px;">
-    🌟 Student Learning Center
-  </h2>
+<section class="course">
+<div class="banner" style="background:linear-gradient(135deg,#a34b18,#d58a25)">
+<h2>🎬 HUMAN + ANIMAL COMBO</h2>
+</div>
 
-  <div class="cards">
+<h2>Human + Animal Combo Course</h2>
+<p class="price">₹799</p>
 
-    <div class="card">
-      <h3>✏️ Drawing Practice</h3>
-      <p>Practice cartoon characters, backgrounds and different poses.</p>
-    </div>
+<p>Learn both human cartoon drawing and animal animation together.</p>
 
-    <div class="card">
-      <h3>🎬 Course Video Library</h3>
-      <p>Learning videos for enrolled students through the course system.</p>
-    </div>
+<ul>
+<li>Complete Human Cartoon Learning</li>
+<li>Complete Animal Cartoon Learning</li>
+<li>Character Drawing & Poses</li>
+<li>Cartoon Background Learning</li>
+<li>2D Animation Practice</li>
+</ul>
 
-    <div class="card">
-      <h3>🏆 Learning Progress</h3>
-      <p>Plan your lessons and review your animation learning journey.</p>
-    </div>
-
-  </div>
-
-</main>
+<button onclick="orderCourse('Human + Animal Combo Course',799)">
+📲 Order Combo Course on WhatsApp
+</button>
+</section>
 
 <footer>
-  <p>© 2026 ZOGGGT CARTUN. All Rights Reserved.</p>
-  <p><a href="index.html">Back to Home</a></p>
+<h3>🎨 ZOGGGT CARTUN</h3>
+<p>Learn • Draw • Animate • Create</p>
+<p>© 2026 ZOGGGT CARTUN</p>
 </footer>
+
+<script>
+function orderCourse(courseName,price){
+
+ const message=
+ "Hello ZOGGGT CARTUN! I want to purchase a course.\n\n"+
+ "Course: "+courseName+"\n"+
+ "Price: ₹"+price+"\n\n"+
+ "Please send me the payment instructions. "+
+ "After payment verification, please provide the Telegram group link and course password.";
+
+ const url=
+ "https://wa.me/918282892204?text="+
+ encodeURIComponent(message);
+
+ window.open(url,"_blank");
+}
+</script>
 
 </body>
 </html>
