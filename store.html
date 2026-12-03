@@ -1,234 +1,350 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Online Asset Store | ZOGGGT CARTUN</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping | ZOGGGT CARTUN</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #090d20;
-      color: white;
-    }
-
-    header {
-      text-align: center;
-      padding: 28px 15px;
-      background: linear-gradient(135deg, #171044, #35145c);
-      border-bottom: 2px solid #f5c542;
-    }
-
-    header h1 {
-      color: #ffd34d;
-      font-size: 30px;
-    }
-
-    header p {
-      margin-top: 8px;
-      color: #ddd;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 8px;
-      background: #111832;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 13px;
-      padding: 8px 10px;
-      border-radius: 7px;
-      background: #25204c;
-    }
-
-    nav a:hover {
-      background: #a56aff;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 65px 18px;
-      background: linear-gradient(135deg, #25105a, #541b73);
-    }
-
-    .hero h2 {
-      color: #ffd34d;
-      font-size: 30px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      line-height: 1.7;
-      color: #eee;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 35px 15px;
-    }
-
-    .section-title {
-      text-align: center;
-      color: #ffd34d;
-      margin-bottom: 25px;
-      font-size: 25px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: #151d39;
-      border: 1px solid #493a75;
-      border-radius: 14px;
-      padding: 24px;
-      text-align: center;
-    }
-
-    .icon {
-      font-size: 42px;
-      margin-bottom: 14px;
-    }
-
-    .card h3 {
-      color: #ffd34d;
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      color: #ddd;
-      line-height: 1.7;
-      margin-bottom: 15px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 11px 18px;
-      background: linear-gradient(135deg, #f5c542, #ff9e36);
-      color: #171024;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 8px;
-    }
-
-    .note {
-      text-align: center;
-      color: #bbb;
-      line-height: 1.7;
-      margin-top: 25px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px 12px;
-      background: #111832;
-      color: #bbb;
-      margin-top: 25px;
-    }
-
-    footer a {
-      color: #ffd34d;
-      text-decoration: none;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#100f20;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#21183c;
+ padding:25px 12px;
+ text-align:center;
+}
+header h1{color:#d8a5ff}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ padding:14px;
+ background:#111832;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ padding:10px;
+}
+.hero{
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(135deg,#32135b,#17142c);
+}
+h2{color:#d8a5ff}
+.category{padding:15px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.card{
+ background:#211d35;
+ border:1px solid #4b356a;
+ border-radius:12px;
+ padding:12px;
+ min-width:0;
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:5px;
+}
+.gallery img{
+ width:100%;
+ height:85px;
+ object-fit:contain;
+ background:#35274c;
+ border-radius:7px;
+}
+.card h3{font-size:15px}
+.price{
+ color:#7df5b2;
+ font-weight:bold;
+}
+button{
+ border:0;
+ border-radius:8px;
+ padding:10px;
+ background:#a855f7;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:8px;
+}
+input{
+ width:100%;
+ padding:12px;
+ margin:7px 0;
+ border-radius:8px;
+ border:1px solid #66527f;
+ background:#171426;
+ color:white;
+}
+.panel{
+ margin:15px;
+ padding:16px;
+ background:#211d35;
+ border-radius:12px;
+}
+.cart-item{
+ border-bottom:1px solid #66527f;
+ padding:10px 0;
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#aaa;
+}
+@media(max-width:400px){
+ .products{grid-template-columns:1fr}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>🎨 ZOGGGT CARTUN</h1>
-  <p>Online Cartoon Asset Store</p>
+<h1>🎨 ZOGGGT CARTUN</h1>
+<p>Online Cartoon Asset Store</p>
 </header>
 
 <nav>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="services.html">Services</a>
-  <a href="studio.html">Studio</a>
-  <a href="animation.html">Animation</a>
-  <a href="academy.html">Academy</a>
-  <a href="ai.html">AI</a>
-  <a href="store.html">Store</a>
-  <a href="team.html">Team</a>
-  <a href="contact.html">Contact</a>
-  <a href="reviews.html">Reviews</a>
+<a href="index.html">🏠 Home</a>
+<a href="academy.html">🎓 Courses</a>
+<a href="store.html">🛒 Shopping</a>
+<a href="ai.html">🤖 AI</a>
+<a href="reviews.html">⭐ Reviews</a>
+<a href="contact.html">📞 Contact</a>
 </nav>
 
-<section class="hero">
-  <h2>🛒 ZOGGGT Online Asset Store</h2>
-  <p>
-    Discover Cartoon Characters, Backgrounds, Props and Courses.<br>
-    Explore creative resources for your 2D animation projects.
-  </p>
+<div class="hero">
+<h1>🛒 ZOGGGT CARTUN SHOP</h1>
+<h2>Explore Cartoon Assets!</h2>
+<p>Characters, Backgrounds and Props</p>
+</div>
+
+<section class="category">
+<h2>🎨 Cartoon Characters</h2>
+<div class="products" id="characters"></div>
 </section>
 
-<main class="container">
+<section class="category">
+<h2>🌳 Cartoon Backgrounds</h2>
+<div class="products" id="backgrounds"></div>
+</section>
 
-  <h2 class="section-title">🛍️ Shop Categories</h2>
+<section class="category">
+<h2>🪑 Cartoon Props</h2>
+<div class="products" id="props"></div>
+</section>
 
-  <div class="cards">
+<section class="panel" id="shoppingCart">
+<h2>🛒 Shopping Cart</h2>
+<div id="cartItems">Your cart is empty.</div>
 
-    <div class="card">
-      <div class="icon">🧑‍🎨</div>
-      <h3>Cartoon Characters</h3>
-      <p>Explore 2D cartoon character assets for your animation projects.</p>
-      <a class="btn" href="index.html">Explore Store</a>
-    </div>
+<h3>Coupon Code</h3>
+<input id="couponInput" placeholder="Enter coupon code">
+<button onclick="applyCoupon()">Apply Coupon</button>
+<p id="couponMessage"></p>
 
-    <div class="card">
-      <div class="icon">🏡</div>
-      <h3>Cartoon Backgrounds</h3>
-      <p>Discover village, home and other cartoon background assets.</p>
-      <a class="btn" href="index.html">Explore Store</a>
-    </div>
+<h3>Subtotal: ₹<span id="subtotal">0</span></h3>
+<h3>Discount: ₹<span id="discount">0</span></h3>
+<h2>Total: ₹<span id="total">0</span></h2>
 
-    <div class="card">
-      <div class="icon">🪄</div>
-      <h3>Cartoon Props</h3>
-      <p>Find useful 2D props and objects for cartoon scenes.</p>
-      <a class="btn" href="index.html">Explore Store</a>
-    </div>
+<h3>Customer Details</h3>
+<input id="customerName" placeholder="Your Name">
+<input id="customerPhone" placeholder="Your WhatsApp Number">
 
-    <div class="card">
-      <div class="icon">🎓</div>
-      <h3>Animation Courses</h3>
-      <p>Explore Human, Animal and Combo Animation Courses.</p>
-      <a class="btn" href="academy.html">View Courses</a>
-    </div>
+<button onclick="sendOrder()" style="width:100%;background:#168b52">
+📲 Order on WhatsApp
+</button>
 
-  </div>
-
-  <p class="note">
-    Visit our main website to explore the available products,
-    shopping cart and checkout system.
-  </p>
-
-  <div style="text-align:center; margin-top:25px;">
-    <a class="btn" href="index.html">🛒 Open Main Store</a>
-  </div>
-
-</main>
+<p class="small">
+After sending your order, contact us on WhatsApp
+for payment instructions. Payment is verified manually.
+</p>
+</section>
 
 <footer>
-  <p>© 2026 ZOGGGT CARTUN. All Rights Reserved.</p>
-  <p><a href="index.html">Back to Home</a></p>
+<p>© 2026 ZOGGGT CARTUN</p>
+<p>Your Cartoon Asset Store</p>
 </footer>
 
+<script>
+
+const products = [
+{id:1,name:"Cartoon Character 1",category:"characters",price:99,images:["","",""]},
+{id:2,name:"Cartoon Character 2",category:"characters",price:99,images:["","",""]},
+{id:3,name:"Cartoon Character 3",category:"characters",price:99,images:["","",""]},
+
+{id:4,name:"Village Background",category:"backgrounds",price:99,images:["","",""]},
+{id:5,name:"School Background",category:"backgrounds",price:99,images:["","",""]},
+{id:6,name:"Forest Background",category:"backgrounds",price:99,images:["","",""]},
+
+{id:7,name:"Cartoon Chair",category:"props",price:49,images:["","",""]},
+{id:8,name:"Cartoon Table",category:"props",price:49,images:["","",""]},
+{id:9,name:"Cartoon Tree",category:"props",price:49,images:["","",""]}
+];
+
+let cart = JSON.parse(localStorage.getItem("zgCart") || "[]");
+let couponDiscount = 0;
+
+function showProducts(){
+
+ products.forEach(p=>{
+  const box=document.getElementById(p.category);
+
+  const images=p.images.map(src=>
+   `<img src="${src || 'https://placehold.co/150x100/35274c/ffffff?text=Add+Image'}" alt="${p.name}">`
+  ).join("");
+
+  box.innerHTML+=`
+  <div class="card">
+   <div class="gallery">${images}</div>
+   <h3>${p.name}</h3>
+   <p class="price">₹${p.price}</p>
+   <button onclick="addToCart(${p.id})">
+   🛒 Add to Cart
+   </button>
+  </div>`;
+ });
+
+}
+
+function addToCart(id){
+ const item=cart.find(x=>x.id===id);
+
+ if(item){
+  item.qty++;
+ }else{
+  cart.push({id:id,qty:1});
+ }
+
+ saveCart();
+}
+
+function saveCart(){
+ localStorage.setItem("zgCart",JSON.stringify(cart));
+ showCart();
+}
+
+function showCart(){
+
+ const box=document.getElementById("cartItems");
+ box.innerHTML="";
+
+ let subtotal=0;
+
+ if(cart.length===0){
+  box.innerHTML="Your cart is empty.";
+ }
+
+ cart.forEach(item=>{
+  const p=products.find(x=>x.id===item.id);
+  if(!p)return;
+
+  subtotal+=p.price*item.qty;
+
+  box.innerHTML+=`
+  <div class="cart-item">
+  <b>${p.name}</b>
+  <p>₹${p.price} × ${item.qty}</p>
+  <button onclick="changeQty(${p.id},-1)">−</button>
+  <button onclick="changeQty(${p.id},1)">+</button>
+  <button onclick="removeItem(${p.id})">Remove</button>
+  </div>`;
+ });
+
+ const discount=Math.round(subtotal*couponDiscount/100);
+ const total=subtotal-discount;
+
+ document.getElementById("subtotal").textContent=subtotal;
+ document.getElementById("discount").textContent=discount;
+ document.getElementById("total").textContent=total;
+}
+
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id);
+ if(!item)return;
+
+ item.qty+=amount;
+
+ if(item.qty<=0){
+  cart=cart.filter(x=>x.id!==id);
+ }
+
+ saveCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(x=>x.id!==id);
+ saveCart();
+}
+
+function applyCoupon(){
+
+ const code=document.getElementById("couponInput").value.trim().toUpperCase();
+
+ if(code==="ZOGGGT10"){
+  couponDiscount=10;
+  document.getElementById("couponMessage").textContent="10% discount applied!";
+ }else{
+  couponDiscount=0;
+  document.getElementById("couponMessage").textContent="Invalid coupon code.";
+ }
+
+ showCart();
+}
+
+function sendOrder(){
+
+ if(cart.length===0){
+  alert("Please add products to your cart.");
+  return;
+ }
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+
+ if(!name || !phone){
+  alert("Please enter your name and WhatsApp number.");
+  return;
+ }
+
+ let message="Hello ZOGGGT CARTUN! New Order\n\n";
+ message+="Name: "+name+"\n";
+ message+="Customer WhatsApp: "+phone+"\n\n";
+ message+="ORDER DETAILS:\n";
+
+ cart.forEach(item=>{
+  const p=products.find(x=>x.id===item.id);
+  if(p){
+   message+=p.name+" × "+item.qty+" = ₹"+(p.price*item.qty)+"\n";
+  }
+ });
+
+ message+="\nSubtotal: ₹"+document.getElementById("subtotal").textContent;
+ message+="\nDiscount: ₹"+document.getElementById("discount").textContent;
+ message+="\nTotal: ₹"+document.getElementById("total").textContent;
+ message+="\n\nPlease send me the payment instructions.";
+
+ window.open(
+  "https://wa.me/918282892204?text="+encodeURIComponent(message),
+  "_blank"
+ );
+}
+
+showProducts();
+showCart();
+
+</script>
 </body>
 </html>
