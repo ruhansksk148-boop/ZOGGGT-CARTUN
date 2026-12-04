@@ -123,32 +123,7 @@ footer{text-align:center;padding:25px;color:#aaa}
 </a>
  
 </section> 
-<div id="cart" class="panel">
- 
-<h2>🛒 Your Cart</h2>
- 
-<div id="cartItems">Your cart is empty.</div>
- 
-<p>Coupon code:</p>
-<input id="coupon" placeholder="Enter coupon code">
-<button onclick="applyCoupon()">Apply Coupon</button>
-<p id="couponMessage" class="small">Public offer: 12GF_HTP32E_ — 2% OFF</p>
-<p>Subtotal: ₹<span id="subtotal">0</span></p>
-<p>Discount: ₹<span id="discount">0</span></p>
-<h3>Total: ₹<span id="total">0</span></h3>
-</div>
-
-<div class="panel">
-<h2>📦 Checkout & WhatsApp Order</h2>
-<label>Your name</label>
-<input id="customerName" placeholder="Enter your name">
-<label>Your WhatsApp number</label>
-<input id="customerPhone" placeholder="Your WhatsApp number">
-<label>Why are you buying these assets?</label>
-<textarea id="reason" placeholder="Tell us what you need"></textarea>
-<button onclick="orderNow()">Send Order on WhatsApp</button>
-<p class="small">After you send your order, we will contact you about payment and file delivery.</p>
-</div>
+   
 
 <div class="panel">
 <h2>🔐 Admin Panel</h2>
@@ -166,52 +141,7 @@ footer{text-align:center;padding:25px;color:#aaa}
 <input id="productImage" placeholder="https://...">
 <button onclick="saveProduct()">Save Product</button>
 </div>
-</div>
 
-<footer>© 2026 ZOGGGT CARTUN • Cartoon Assets Store</footer>
-
-<script>
-const categories=[
-{name:"Cartoon Characters",emoji:"🧑‍🎨"},
-{name:"Cartoon Backgrounds",emoji:"🏞️"},
-{name:"Cartoon Props",emoji:"🎒"},
-{name:"Animation Courses",emoji:"🎬"}
-];
-const defaults=[];
-categories.forEach((c,cat)=>{
- for(let i=1;i<=3;i++){
-  defaults.push({name:c.name+" "+i,price:99,image:"",emoji:c.emoji});
- }
-});
-let products=JSON.parse(localStorage.getItem("zgProducts")||"null")||defaults;
-  products[9].name = "Drawing Cartoon to Full Course";
-products[9].price = 499;
-products[9].image = "file_00000000fab8820b920f47ef1c3e6773.png";
-
-products[10].name = "Animal Animation Course";
-products[10].price = 499;
-products[10].image = "file_00000000e670820b939ab4bdf6f6161b.png";
-
-products[11].name = "Human + Animal Combo Course";
-products[11].price = 799;
-products[11].image = "file_000000002eec81f897307972c7487a8c.png";
-
-localStorage.setItem("zgProducts", JSON.stringify(products));
-
-let cart={};
-let discountRate=0;
-let appliedCoupon="";
-function render(){
- let html="";
- categories.forEach((cat,ci)=>{
-  html+=`<section><h2>${cat.emoji} ${cat.name}</h2><div class="products">`;
-  for(let i=ci*3;i<ci*3+3;i++){
-   let p=products[i];
-   html+=`<div class="card">
-   <div class="preview">${p.image?`<img src="${escapeAttr(p.image)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">`:p.emoji}</div>
-   <h3>${escapeHtml(p.name)}</h3><p class="price">₹${Number(p.price)||0}</p>
-   <button onclick="addToCart(${i})">Add to Cart</button>
-   </div>`;
   }
   html+="</div></section>";
  });
@@ -354,31 +284,7 @@ createVideoSlots("animalVideos", 30);
 createVideoSlots("comboVideos", 60);
  render();
 
-// ===== ZOGGGT AI CHAT BOX =====
 
-const aiChat = document.createElement("div");
-
-aiChat.id = "zoggGtAiChat";
-
-aiChat.innerHTML = `
-  <div class="ai-chat-header">
-    🤖 ZOGGGT AI 2.0
-    <p>Cartoon Course Assistant</p>
-  </div>
-
-  <div id="aiMessages">
-    <p>নমস্কার! আমি ZOGGGT AI। তোমার প্রশ্ন করো।</p>
-  </div>
-
-  <div class="ai-chat-input">
-    <input
-      id="aiQuestion"
-      type="text"
-      placeholder="তোমার প্রশ্ন লেখো..."
-    >
-    <button onclick="sendZoggGtQuestion()">Send</button>
-  </div>
-`;
 
 document.body.appendChild(aiChat);
 
@@ -541,60 +447,3 @@ function showCharacters() {
 }
 
 </script>
-
-<!-- ZOGGGT ANIMATER -->
-<section class="panel" id="zoggGtAnimater">
-
-  <h2>🎬 ZOGGGT ANIMATER</h2>
-  <p>Complete 2D Cartoon Animation Studio</p>
-
-  <button onclick="openAnimater()">
-    🚀 Open Animation Studio
-  </button>
-
-  <div id="animaterStudio" style="display:none">
-
-    <h2>🎨 Character Maker</h2>
-
-    <label>Character Type</label>
-    <select id="characterType" onchange="updateCharacter()">
-      <option>Human</option>
-      <option>Animal</option>
-      <option>Dog</option>
-    </select>
-
-    <label>Hair Style</label>
-    <select id="characterHair" onchange="updateCharacter()">
-      <option>Normal</option>
-      <option>Short</option>
-      <option>Long</option>
-      <option>Curly</option>
-    </select>
-
-    <label>Eyes</label>
-    <select id="characterEyes" onchange="updateCharacter()">
-      <option>Normal</option>
-      <option>Big</option>
-      <option>Small</option>
-    </select>
-
-    <label>Clothes</label>
-    <select id="characterClothes" onchange="updateCharacter()">
-      <option>Normal</option>
-      <option>Shirt</option>
-      <option>School Dress</option>
-      <option>Superhero Dress</option>
-    </select>
-
-    <h3>👀 Character Preview</h3>
-
-    <div id="characterPreview"
-      style="background:#35274c;padding:20px;border-radius:12px;text-align:center">
-    </div>
-
-    <button onclick="saveCharacter()">
-      💾 Save Character
-    </button>
-
-    <h3>📚 My Characters</h3>
-    <div id="savedCharacters"></div>
