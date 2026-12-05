@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOGGGT CARTUN - Student Login</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #10182f;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 25px;
+  background: #1c2948;
+  border-radius: 15px;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #16c784;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#dashboard {
+  display: none;
+  text-align: center;
+}
+
+#message {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎨 ZOGGGT CARTUN</h1>
+<p style="text-align:center;">Student Account</p>
+
+<div id="loginBox">
+
+<h2>Student Login</h2>
+
+<input type="email" id="loginEmail"
+placeholder="Your Email">
+
+<input type="password" id="loginPassword"
+placeholder="Your Password">
+
+<button onclick="loginStudent()">Login</button>
+
+<hr>
+
+<h2>New Student Registration</h2>
+
+<input type="email" id="signupEmail"
+placeholder="Your Email">
+
+<input type="password" id="signupPassword"
+placeholder="Create Password (minimum 8 characters)">
+
+<button onclick="registerStudent()">Create Account</button>
+
+<p id="message"></p>
+
+</div>
+
+<div id="dashboard">
+
+<h2>Welcome Student! 🎉</h2>
+
+<p id="studentEmail"></p>
+
+<p>Your account is active.</p>
+
+<p>Course access will be connected separately.</p>
+
+<button onclick="logoutStudent()">Logout</button>
+
+</div>
+
+</div>
+
+<script>
+
+// SUPABASE CONNECTION
+
+const SUPABASE_URL =
+"https://tvikzcxyiinoqbbwdvlc.supabase.co";
+
+const SUPABASE_ANON_KEY =
+"sb_publishable_S9DHs76NQARet0nfDOyBHg_XMwOmk64";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+
+// STUDENT REGISTRATION
+
+async function registerStudent() {
+
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+
+  const message = document.getElementById("message");
+
+  if (!email || !password) {
+    message.innerText = "Please enter Email and Password.";
+    return;
+  }
+
+  if (password.length < 8) {
+    message.innerText = "Password must be at least 8 characters.";
+    return;
+  }
+
+  message.innerText = "Creating account...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.innerText = error.message;
+    return;
+  }
+
+  if (data.session) {
+    message.innerText = "Registration successful!";
+    showDashboard(data.session.user);
+  } else {
+    message.innerText =
+      "Account created. Please check your email if confirmation is required.";
+  }
+}
+
+
+// STUDENT LOGIN
+
+async function loginStudent() {
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const message = document.getElementById("message");
+
+  if (!email || !password) {
+    message.innerText = "Please enter Email and Password.";
+    return;
+  }
+
+  message.innerText = "Logging in...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.innerText = error.message;
+    return;
+  }
+
+  showDashboard(data.user);
+}
+
+
+// SHOW DASHBOARD
+
+function showDashboard(user) {
+
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+
+  document.getElementById("studentEmail").innerText =
+    "Email: " + user.email;
+}
+
+
+// LOGOUT
+
+async function logoutStudent() {
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("loginBox").style.display = "block";
+
+  document.getElementById("message").innerText =
+    "You have logged out.";
+}
+
+
+// CHECK EXISTING LOGIN
+
+async function checkLogin() {
+
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    showDashboard(data.session.user);
+  }
+}
+
+checkLogin();
+
+</script>
+
+</body>
+</html>
