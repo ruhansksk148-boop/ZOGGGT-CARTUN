@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZOGGGT CARTUN - Student Login</title>
+<title>ZOGGGT CARTUN - Student Account</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -22,14 +22,15 @@ body {
 }
 
 .container {
-  max-width: 420px;
-  margin: 60px auto;
+  max-width: 440px;
+  margin: 50px auto;
   padding: 25px;
   background: #1c2948;
   border-radius: 15px;
+  box-shadow: 0 5px 25px #0005;
 }
 
-h1, h2 {
+h1, h2, h3 {
   text-align: center;
 }
 
@@ -52,16 +53,33 @@ button {
   color: white;
   font-size: 16px;
   font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+hr {
+  margin: 25px 0;
+  border: 1px solid #45516d;
 }
 
 #dashboard {
   display: none;
-  text-align: center;
+}
+
+.panel {
+  padding: 18px;
+  margin-top: 20px;
+  background: #29395c;
+  border-radius: 12px;
 }
 
 #message {
   text-align: center;
   overflow-wrap: anywhere;
+  color: #16e6a0;
 }
 </style>
 </head>
@@ -73,15 +91,25 @@ button {
 <h1>🎨 ZOGGGT CARTUN</h1>
 <p style="text-align:center;">Student Account</p>
 
+<!-- LOGIN AND REGISTRATION -->
+
 <div id="loginBox">
 
 <h2>Student Login</h2>
 
-<input type="email" id="loginEmail"
-placeholder="Your Email">
+<input
+type="email"
+id="loginEmail"
+placeholder="Your Email"
+autocomplete="email"
+>
 
-<input type="password" id="loginPassword"
-placeholder="Your Password">
+<input
+type="password"
+id="loginPassword"
+placeholder="Your Password"
+autocomplete="current-password"
+>
 
 <button onclick="loginStudent()">Login</button>
 
@@ -89,11 +117,19 @@ placeholder="Your Password">
 
 <h2>New Student Registration</h2>
 
-<input type="email" id="signupEmail"
-placeholder="Your Email">
+<input
+type="email"
+id="signupEmail"
+placeholder="Your Email"
+autocomplete="email"
+>
 
-<input type="password" id="signupPassword"
-placeholder="Create Password (minimum 8 characters)">
+<input
+type="password"
+id="signupPassword"
+placeholder="Create Password (minimum 8 characters)"
+autocomplete="new-password"
+>
 
 <button onclick="registerStudent()">Create Account</button>
 
@@ -101,15 +137,48 @@ placeholder="Create Password (minimum 8 characters)">
 
 </div>
 
+
+<!-- DASHBOARD -->
+
 <div id="dashboard">
 
-<h2>Welcome Student! 🎉</h2>
+<h2 id="welcomeTitle">Welcome!</h2>
 
-<p id="studentEmail"></p>
+<p id="studentEmail" style="text-align:center;"></p>
 
-<p>Your account is active.</p>
 
-<p>Course access will be connected separately.</p>
+<!-- ADMIN DASHBOARD -->
+
+<div id="adminArea" class="panel" style="display:none;">
+
+<h2>👑 Admin Dashboard</h2>
+
+<p style="text-align:center;">
+Welcome Admin! Your administrator account is active.
+</p>
+
+<button onclick="openAdminPanel()">
+Open Admin Panel
+</button>
+
+</div>
+
+
+<!-- STUDENT DASHBOARD -->
+
+<div id="studentArea" class="panel" style="display:none;">
+
+<h2>🎓 Student Dashboard</h2>
+
+<p style="text-align:center;">
+Your student account is active.
+</p>
+
+<p style="text-align:center;">
+Your course access will appear here after it is granted by Admin.
+</p>
+
+</div>
 
 <button onclick="logoutStudent()">Logout</button>
 
@@ -117,9 +186,12 @@ placeholder="Create Password (minimum 8 characters)">
 
 </div>
 
+
 <script>
 
+// =================================
 // SUPABASE CONNECTION
+// =================================
 
 const SUPABASE_URL =
 "https://tvikzcxyiinoqbbwdvlc.supabase.co";
@@ -133,14 +205,20 @@ const supabaseClient = window.supabase.createClient(
 );
 
 
+// =================================
 // STUDENT REGISTRATION
+// =================================
 
 async function registerStudent() {
 
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
+  const email =
+    document.getElementById("signupEmail").value.trim();
 
-  const message = document.getElementById("message");
+  const password =
+    document.getElementById("signupPassword").value;
+
+  const message =
+    document.getElementById("message");
 
   if (!email || !password) {
     message.innerText = "Please enter Email and Password.";
@@ -154,10 +232,11 @@ async function registerStudent() {
 
   message.innerText = "Creating account...";
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password
-  });
+  const { data, error } =
+    await supabaseClient.auth.signUp({
+      email: email,
+      password: password
+    });
 
   if (error) {
     message.innerText = error.message;
@@ -166,22 +245,29 @@ async function registerStudent() {
 
   if (data.session) {
     message.innerText = "Registration successful!";
-    showDashboard(data.session.user);
+    await showDashboard(data.session.user);
   } else {
     message.innerText =
-      "Account created. Please check your email if confirmation is required.";
+      "Account created! Please log in if needed.";
   }
+
 }
 
 
-// STUDENT LOGIN
+// =================================
+// STUDENT / ADMIN LOGIN
+// =================================
 
 async function loginStudent() {
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+  const email =
+    document.getElementById("loginEmail").value.trim();
 
-  const message = document.getElementById("message");
+  const password =
+    document.getElementById("loginPassword").value;
+
+  const message =
+    document.getElementById("message");
 
   if (!email || !password) {
     message.innerText = "Please enter Email and Password.";
@@ -190,37 +276,125 @@ async function loginStudent() {
 
   message.innerText = "Logging in...";
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
+  const { data, error } =
+    await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
 
   if (error) {
     message.innerText = error.message;
     return;
   }
 
-  showDashboard(data.user);
+  await showDashboard(data.user);
+
 }
 
 
-// SHOW DASHBOARD
+// =================================
+// SHOW ADMIN OR STUDENT DASHBOARD
+// =================================
 
-function showDashboard(user) {
+async function showDashboard(user) {
 
   document.getElementById("loginBox").style.display = "none";
+
   document.getElementById("dashboard").style.display = "block";
 
   document.getElementById("studentEmail").innerText =
     "Email: " + user.email;
+
+  document.getElementById("adminArea").style.display = "none";
+
+  document.getElementById("studentArea").style.display = "none";
+
+  document.getElementById("welcomeTitle").innerText =
+    "Checking Account...";
+
+  const { data, error } = await supabaseClient
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+
+    document.getElementById("welcomeTitle").innerText =
+      "Account Login Successful";
+
+    document.getElementById("studentArea").style.display = "block";
+
+    console.error("Role loading error:", error.message);
+
+    return;
+  }
+
+  const role = String(data?.role || "student")
+    .trim()
+    .toLowerCase();
+
+  if (role === "admin") {
+
+    document.getElementById("welcomeTitle").innerText =
+      "Welcome Admin! 🎉";
+
+    document.getElementById("adminArea").style.display =
+      "block";
+
+  } else {
+
+    document.getElementById("welcomeTitle").innerText =
+      "Welcome Student! 🎉";
+
+    document.getElementById("studentArea").style.display =
+      "block";
+
+  }
+
 }
 
 
+// =================================
+// OPEN ADMIN PANEL
+// =================================
+
+async function openAdminPanel() {
+
+  const { data: sessionData } =
+    await supabaseClient.auth.getSession();
+
+  const user = sessionData.session?.user;
+
+  if (!user) {
+    alert("Please login first.");
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error || String(data?.role || "").trim().toLowerCase() !== "admin") {
+    alert("Admin permission required.");
+    return;
+  }
+
+  window.location.href = "password.html";
+
+}
+
+
+// =================================
 // LOGOUT
+// =================================
 
 async function logoutStudent() {
 
-  const { error } = await supabaseClient.auth.signOut();
+  const { error } =
+    await supabaseClient.auth.signOut();
 
   if (error) {
     alert(error.message);
@@ -228,22 +402,33 @@ async function logoutStudent() {
   }
 
   document.getElementById("dashboard").style.display = "none";
+
   document.getElementById("loginBox").style.display = "block";
 
   document.getElementById("message").innerText =
     "You have logged out.";
+
 }
 
 
+// =================================
 // CHECK EXISTING LOGIN
+// =================================
 
 async function checkLogin() {
 
-  const { data } = await supabaseClient.auth.getSession();
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
 
   if (data.session) {
-    showDashboard(data.session.user);
+    await showDashboard(data.session.user);
   }
+
 }
 
 checkLogin();
