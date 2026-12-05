@@ -211,7 +211,7 @@ const supabaseClient = window.supabase.createClient(
 );
 
 
-// =================================
+ // =================================
 // STUDENT REGISTRATION
 // =================================
 
@@ -348,7 +348,7 @@ async function showDashboard(user) {
     document.getElementById("adminArea").style.display =
       "block";
 
-  } else {
+    } else {
 
     document.getElementById("welcomeTitle").innerText =
       "Welcome Student! 🎉";
@@ -356,10 +356,94 @@ async function showDashboard(user) {
     document.getElementById("studentArea").style.display =
       "block";
 
+    await loadStudentCourses(user);
+
   }
 
 }
+ // =================================
+ // LOAD STUDENT COURSES
+ // =================================
 
+async function loadStudentCourses(user) {
+
+  const container = document.getElementById("myCourses");
+
+  container.innerHTML = "<p>Loading your courses...</p>";
+
+  const { data, error } = await supabaseClient
+    .from("course_access")
+    .select("course")
+    .eq("user_id", user.id);
+
+  if (error) {
+    container.innerHTML =
+      "<p>Unable to load courses. Please try again.</p>";
+
+    console.error("Course loading error:", error.message);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML =
+      "<p>No courses assigned yet. Please contact Admin.</p>";
+    return;
+  }
+
+  const courses = {
+    human: {
+      name: "Human Cartoon Course",
+      link: "https://t.me/+bvM1FjAkEp8wYjE9"
+    },
+    animal: {
+      name: "Animal Animation Course",
+      link: "https://t.me/+miQEZYqxmKU2OWE9"
+    },
+    combo: {
+      name: "Human + Animal Combo Course",
+      link: "https://t.me/+6ZzcZDFIO1E3YzE9"
+    }
+  };
+
+  container.innerHTML = "";
+
+  data.forEach(item => {
+
+    const course = courses[item.course];
+
+    if (!course) return;
+
+    const card = document.createElement("div");
+
+    card.style.cssText =
+      "background:#1c2948;padding:15px;margin:12px 0;border-radius:10px;text-align:center;";
+
+    const title = document.createElement("h3");
+    title.textContent = "🎓 " + course.name;
+
+    const button = document.createElement("a");
+
+    button.href = course.link;
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+    button.textContent = "📱 Open Telegram Group";
+
+    button.style.cssText =
+      "display:block;background:#16c784;color:white;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px;";
+
+    card.appendChild(title);
+    card.appendChild(button);
+
+    container.appendChild(card);
+
+  });
+
+  if (!container.children.length) {
+    container.innerHTML =
+      "<p>No valid courses assigned yet.</p>";
+  }
+
+}
 
 // =================================
 // OPEN ADMIN PANEL
