@@ -298,40 +298,46 @@ async function loginStudent() {
 }
 
 
+
 // =================================
 // SHOW ADMIN OR STUDENT DASHBOARD
 // =================================
 
 async function showDashboard(user) {
 
-  document.getElementById("loginBox").style.display = "none";
+  const loginBox = document.getElementById("loginBox");
+  const dashboard = document.getElementById("dashboard");
+  const welcomeTitle = document.getElementById("welcomeTitle");
+  const studentEmail = document.getElementById("studentEmail");
+  const adminArea = document.getElementById("adminArea");
+  const studentArea = document.getElementById("studentArea");
+  const message = document.getElementById("message");
 
-  document.getElementById("dashboard").style.display = "block";
+  loginBox.style.display = "none";
+  dashboard.style.display = "none";
 
-  document.getElementById("studentEmail").innerText =
-    "Email: " + user.email;
+  adminArea.style.display = "none";
+  studentArea.style.display = "none";
 
-  document.getElementById("adminArea").style.display = "none";
-
-  document.getElementById("studentArea").style.display = "none";
-
-  document.getElementById("welcomeTitle").innerText =
-    "Checking Account...";
+  studentEmail.innerText = "Email: " + user.email;
+  welcomeTitle.innerText = "Checking Account...";
 
   const { data, error } = await supabaseClient
     .from("user_roles")
-    .select("role")
+    .select("role, account_status")
     .eq("user_id", user.id)
     .maybeSingle();
 
   if (error) {
 
-    document.getElementById("welcomeTitle").innerText =
-      "Account Login Successful";
+    console.error("Account check error:", error.message);
 
-    document.getElementById("studentArea").style.display = "block";
+    alert("Unable to verify account. Please try again.");
 
-    console.error("Role loading error:", error.message);
+    await supabaseClient.auth.signOut();
+
+    loginBox.style.display = "block";
+    dashboard.style.display = "none";
 
     return;
   }
@@ -340,27 +346,65 @@ async function showDashboard(user) {
     .trim()
     .toLowerCase();
 
+  const status = String(data?.account_status || "active")
+    .trim()
+    .toLowerCase();
+
+  // ADMIN LOGIN
+
   if (role === "admin") {
 
-    document.getElementById("welcomeTitle").innerText =
-      "Welcome Admin! 🎉";
+    dashboard.style.display = "block";
 
-    document.getElementById("adminArea").style.display =
-      "block";
+    welcomeTitle.innerText = "Welcome Admin! 🎉";
+    adminArea.style.display = "block";
 
-    } else {
-
-    document.getElementById("welcomeTitle").innerText =
-      "Welcome Student! 🎉";
-
-    document.getElementById("studentArea").style.display =
-      "block";
-
-    await loadStudentCourses(user);
-
+    return;
   }
 
+  // BLOCKED STUDENT
+
+  if (status === "blocked") {
+
+    await supabaseClient.auth.signOut();
+
+    loginBox.style.display = "block";
+    dashboard.style.display = "none";
+
+    message.innerText =
+      "Your account is blocked. Please contact Admin.";
+
+    alert("Your account is blocked. Please contact Admin.");
+
+    return;
+  }
+
+  // ACTIVE STUDENT
+
+  if (status !== "active") {
+
+    await supabaseClient.auth.signOut();
+
+    loginBox.style.display = "block";
+    dashboard.style.display = "none";
+
+    message.innerText =
+      "Account status is invalid. Please contact Admin.";
+
+    return;
+  }
+
+  dashboard.style.display = "block";
+
+  welcomeTitle.innerText = "Welcome Student! 🎉";
+
+  studentArea.style.display = "block";
+
+  await loadStudentCourses(user);
+
 }
+
+ 
  // =================================
  // LOAD STUDENT COURSES
  // =================================
