@@ -42,13 +42,13 @@ export default async function handler(req, res) {
     );
 
     if (!start.ok) {
-      throw new Error("Image service is unavailable.");
+      throw new Error("Image service could not start.");
     }
 
     const startData = await start.json();
 
     if (!startData.event_id) {
-      throw new Error("Image generation could not start.");
+      throw new Error("No event ID received.");
     }
 
     const result = await fetch(
@@ -56,45 +56,76 @@ export default async function handler(req, res) {
     );
 
     if (!result.ok) {
-      throw new Error("Could not get generated image.");
+      throw new Error("Image result request failed.");
     }
 
     const responseText = await result.text();
-
-    const dataLines = responseText
-      .split("\n")
-      .filter(line => line.startsWith("data:"));
+    const lines = responseText.split(/\r?\n/);
 
     let output = null;
 
-    for (const line of dataLines.reverse()) {
-      const value = line.slice(5).trim();
+    for (const line of lines) {
+      const match = line.match(/^data:\s*(.*)$/);
 
-      if (!value || value === "[DONE]") continue;
+      if (!match || !match[1]) continue;
 
       try {
-        const parsed = JSON.parse(value);
-        if (Array.isArray(parsed) && parsed.length > 0) {
+        const parsed = JSON.parse(match[1]);
+
+        if (Array.isArray(parsed)) {
           output = parsed;
-          break;
+        } else if (parsed && parsed.error) {
+          throw new Error(String(parsed.error));
         }
-      } catch {}
+      } catch (error) {
+        if (error.message !== "Unexpected end of JSON input") {
+          if (error.message && !error.message.includes("JSON")) {
+            throw error;
+          }
+        }
+      }
     }
 
     if (!output) {
-      throw new Error("No image was returned. Please try again.");
+      throw new Error(
+        "Image result was not found. Please try again."
+      );
     }
 
-    const image = output[0];
+    function findImage(value) {
+      if (!value) return null;
 
-    const imageUrl =
-      typeof image === "string"
-        ? image
-        : image?.url || image?.path;
+      if (Array.isArray(value)) {
+        for (const item of value) {
+          const found = findImage(item);
+          if (found) return found;
+        }
+      }
 
-    if (!imageUrl) {
-      throw new Error("Image URL was not found.");
+      if (typeof value === "object") {
+        if (value.url) return value.url;
+        if (value.path) return value.path;
+      }
+
+      if (
+        typeof value === "string" &&
+        (value.startsWith("http") || value.startsWith("/"))
+      ) {
+        return value;
+      }
+
+      return null;
     }
+
+    const imageValue = findImage(output);
+
+    if (!imageValue) {
+      throw new Error("Image file link was not found.");
+    }
+
+    const imageUrl = imageValue.startsWith("http")
+      ? imageValue
+      : `${apiUrl}/file=${imageValue}`;
 
     return res.status(200).json({
       success: true,
