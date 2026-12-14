@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -74,6 +74,7 @@ nav a {
   border: 1px solid #493a75;
   border-radius: 16px;
   padding: 18px;
+  margin-bottom: 22px;
 }
 
 .ai-title {
@@ -124,7 +125,13 @@ nav a {
   font-size: 15px;
 }
 
-#sendButton {
+button {
+  cursor: pointer;
+}
+
+#sendButton,
+#generateButton,
+#downloadButton {
   padding: 12px 17px;
   border: none;
   border-radius: 8px;
@@ -133,8 +140,65 @@ nav a {
   font-weight: bold;
 }
 
-#sendButton:disabled {
+button:disabled {
   opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.image-description,
+.image-select {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1px solid #7563a5;
+  border-radius: 8px;
+  background: #090f25;
+  color: white;
+  font-size: 15px;
+}
+
+.image-select option {
+  background: #151d39;
+}
+
+.image-help {
+  color: #c8c4d8;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+#generateButton {
+  width: 100%;
+  font-size: 16px;
+}
+
+#imageStatus {
+  text-align: center;
+  margin-top: 15px;
+  color: #ffd34d;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#imagePreviewBox {
+  margin-top: 18px;
+  text-align: center;
+}
+
+#generatedImage {
+  display: none;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #7563a5;
+  margin: auto;
+}
+
+#downloadButton {
+  display: none;
+  margin: 15px auto 0;
 }
 
 footer {
@@ -143,6 +207,16 @@ footer {
   background: #111832;
   color: #bbb;
   margin-top: 30px;
+}
+
+@media(max-width: 500px) {
+  .input-area {
+    flex-direction: column;
+  }
+
+  #sendButton {
+    width: 100%;
+  }
 }
 </style>
 </head>
@@ -165,11 +239,12 @@ footer {
 
 <section class="hero">
   <h2>🤖 ZOGGGT AI 2.0</h2>
-  <p>Your Cartoon Course Assistant</p>
+  <p>Your Cartoon Course Assistant & Image Creator</p>
 </section>
 
 <main class="container">
 
+  <!-- OLD CHAT AI -->
   <div class="ai-card">
 
     <h2 class="ai-title">💬 Chat With ZOGGGT AI</h2>
@@ -193,6 +268,55 @@ footer {
 
   </div>
 
+  <!-- NEW IMAGE CREATOR -->
+  <div class="ai-card">
+
+    <h2 class="ai-title">🎨 ZOGGGT AI Image Creator</h2>
+
+    <p class="image-help">
+      তোমার পছন্দের ছবি কেমন হবে তা ইংরেজিতে লিখে Generate বাটনে চাপ দাও।
+    </p>
+
+    <label for="imageCategory">ছবির ধরন:</label>
+    <select id="imageCategory" class="image-select">
+      <option value="cartoon character">Cartoon Character</option>
+      <option value="animal character">Animal Character</option>
+      <option value="cartoon background">Cartoon Background</option>
+    </select>
+
+    <label for="imageStyle">ছবির স্টাইল:</label>
+    <select id="imageStyle" class="image-select">
+      <option value="2D cartoon illustration">2D Cartoon</option>
+      <option value="3D cartoon illustration">3D Cartoon</option>
+      <option value="anime illustration">Anime</option>
+      <option value="colorful digital illustration">Digital Illustration</option>
+    </select>
+
+    <label for="imagePrompt">তোমার ছবির বর্ণনা:</label>
+    <textarea
+      id="imagePrompt"
+      class="image-description"
+      rows="4"
+      maxlength="800"
+      placeholder="Example: A cute cartoon boy wearing a blue shirt, standing in a beautiful garden..."
+    ></textarea>
+
+    <button id="generateButton" onclick="generateZoggGtImage()">
+      🎨 Generate Image
+    </button>
+
+    <p id="imageStatus"></p>
+
+    <div id="imagePreviewBox">
+      <img id="generatedImage" alt="Generated image preview">
+
+      <button id="downloadButton" onclick="downloadZoggGtImage()">
+        ⬇️ Download Image
+      </button>
+    </div>
+
+  </div>
+
 </main>
 
 <footer>
@@ -200,6 +324,8 @@ footer {
 </footer>
 
 <script>
+/* OLD CHAT AI - KEPT INTACT */
+
 async function sendZoggGtQuestion() {
 
   const input = document.getElementById("aiQuestion");
@@ -284,6 +410,124 @@ document.getElementById("aiQuestion").addEventListener(
     }
   }
 );
+
+
+/* NEW ZOGGGT IMAGE CREATOR */
+
+const IMAGE_API =
+  "https://zogggt-cartun-ai.klashindi.workers.dev/";
+
+let currentImageUrl = "";
+
+async function generateZoggGtImage() {
+
+  const promptInput = document.getElementById("imagePrompt");
+  const category = document.getElementById("imageCategory").value;
+  const style = document.getElementById("imageStyle").value;
+  const button = document.getElementById("generateButton");
+  const status = document.getElementById("imageStatus");
+  const image = document.getElementById("generatedImage");
+  const downloadButton = document.getElementById("downloadButton");
+
+  const userPrompt = promptInput.value.trim();
+
+  if (!userPrompt) {
+    status.textContent = "আগে ছবির বর্ণনা লেখো।";
+    return;
+  }
+
+  const finalPrompt =
+    "Create a high quality " + style +
+    " of " + category + ". " +
+    userPrompt +
+    ". Clean composition, beautiful colors, detailed artwork.";
+
+  button.disabled = true;
+  button.textContent = "⏳ Creating...";
+  status.textContent = "🤖 ZOGGGT AI ছবি তৈরি করছে। একটু অপেক্ষা করো...";
+  image.style.display = "none";
+  downloadButton.style.display = "none";
+
+  try {
+
+    const response = await fetch(IMAGE_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        prompt: finalPrompt
+      })
+    });
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+      data = JSON.parse(raw);
+    } catch (error) {
+      throw new Error(
+        "Server response বুঝতে সমস্যা হয়েছে: " +
+        raw.slice(0, 200)
+      );
+    }
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Image generation failed");
+    }
+
+    if (!data.image || typeof data.image !== "string") {
+      throw new Error("AI কোনো ছবি পাঠায়নি।");
+    }
+
+    currentImageUrl = data.image.startsWith("data:")
+      ? data.image
+      : "data:image/jpeg;base64," + data.image;
+
+    image.onload = function() {
+      status.textContent = "✅ ছবি তৈরি হয়েছে!";
+      image.style.display = "block";
+      downloadButton.style.display = "block";
+    };
+
+    image.onerror = function() {
+      status.textContent = "ছবি দেখানো যাচ্ছে না। Worker-এর response পরীক্ষা করতে হবে।";
+    };
+
+    image.src = currentImageUrl;
+
+  } catch (error) {
+
+    console.error("IMAGE CREATOR ERROR:", error);
+
+    status.textContent = "❌ Error: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "🎨 Generate Image";
+
+  }
+}
+
+
+/* DOWNLOAD IMAGE */
+
+function downloadZoggGtImage() {
+
+  if (!currentImageUrl) return;
+
+  const link = document.createElement("a");
+
+  link.href = currentImageUrl;
+  link.download = "ZOGGGT-CARTUN-AI-IMAGE.jpg";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+}
 </script>
 
 </body>
