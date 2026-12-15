@@ -1,9 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZOGGGT AI 2.0</title>
+
+<title>ZOGGGT CARTUN AI 2.0</title>
+
+<meta name="description" content="ZOGGGT CARTUN AI - Cartoon Character, Animal, Background and Image Creator">
 
 <style>
 * {
@@ -16,128 +20,135 @@ body {
   font-family: Arial, sans-serif;
   background: #080d20;
   color: white;
+  min-height: 100vh;
 }
 
 header {
+  background: #111a35;
+  padding: 20px;
   text-align: center;
-  padding: 25px 12px;
-  background: linear-gradient(135deg, #171044, #35145c);
+  border-bottom: 1px solid #29385f;
 }
 
 header h1 {
-  color: #ffd34d;
-  font-size: 28px;
+  color: #55d6ff;
+  font-size: 27px;
 }
 
 header p {
+  color: #c5d5f5;
   margin-top: 8px;
-  color: #ddd;
 }
 
 nav {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 9px;
-  padding: 14px 8px;
-  background: #111832;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px;
+  background: #10182e;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  padding: 9px 12px;
-  background: #25204c;
+  padding: 9px 14px;
   border-radius: 7px;
-  font-size: 13px;
+  background: #202d50;
+}
+
+nav a:hover {
+  background: #087fc4;
 }
 
 .hero {
   text-align: center;
-  padding: 40px 15px;
-  background: linear-gradient(135deg, #25105a, #541b73);
+  padding: 35px 15px;
 }
 
 .hero h2 {
-  color: #ffd34d;
+  color: #55d6ff;
+  font-size: 30px;
   margin-bottom: 12px;
 }
 
+.hero p {
+  color: #c4d1ec;
+  line-height: 1.7;
+}
+
 .container {
+  width: 92%;
   max-width: 850px;
   margin: auto;
-  padding: 25px 12px;
 }
 
 .ai-card {
-  background: #151d39;
-  border: 1px solid #493a75;
-  border-radius: 16px;
-  padding: 18px;
-  margin-bottom: 22px;
+  background: #111a35;
+  border: 1px solid #29385f;
+  border-radius: 15px;
+  padding: 22px;
+  margin: 22px auto;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.25);
 }
 
 .ai-title {
-  text-align: center;
-  color: #ffd34d;
+  color: #55d6ff;
+  margin-bottom: 15px;
+  font-size: 23px;
+}
+
+.ai-help,
+.image-help {
+  color: #c3d2ee;
+  line-height: 1.7;
   margin-bottom: 15px;
 }
 
-#aiMessages {
-  min-height: 280px;
-  max-height: 450px;
-  overflow-y: auto;
-  padding: 14px;
-  background: #090f25;
-  border-radius: 10px;
-  margin-bottom: 14px;
+label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #e5edff;
+  font-weight: bold;
 }
 
-.message {
-  padding: 11px;
-  margin-bottom: 10px;
-  border-radius: 9px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-.user-message {
-  background: #263c70;
-}
-
-.ai-message {
-  background: #30204f;
-}
-
-.input-area {
-  display: flex;
-  gap: 8px;
-}
-
-#aiQuestion {
-  flex: 1;
-  min-width: 0;
+textarea,
+select,
+input {
+  width: 100%;
   padding: 13px;
-  border: 1px solid #7563a5;
-  border-radius: 8px;
-  background: #090f25;
+  background: #080f24;
+  border: 1px solid #40547f;
   color: white;
+  border-radius: 8px;
   font-size: 15px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+textarea:focus,
+select:focus {
+  border-color: #55d6ff;
 }
 
 button {
+  border: none;
+  padding: 13px 18px;
+  margin-top: 14px;
+  border-radius: 8px;
+  background: #087fc4;
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
   cursor: pointer;
 }
 
-#sendButton,
-#generateButton,
-#downloadButton {
-  padding: 12px 17px;
-  border: none;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #ffd34d, #ff9e36);
-  color: #171024;
-  font-weight: bold;
+button:hover {
+  background: #079fdf;
 }
 
 button:disabled {
@@ -145,77 +156,90 @@ button:disabled {
   cursor: not-allowed;
 }
 
-.image-description,
-.image-select {
-  width: 100%;
-  padding: 13px;
-  margin-bottom: 12px;
-  border: 1px solid #7563a5;
-  border-radius: 8px;
-  background: #090f25;
-  color: white;
-  font-size: 15px;
-}
-
-.image-select option {
-  background: #151d39;
-}
-
-.image-help {
-  color: #c8c4d8;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 14px;
-}
-
+#sendButton,
 #generateButton {
   width: 100%;
-  font-size: 16px;
 }
 
 #imageStatus {
-  text-align: center;
   margin-top: 15px;
-  color: #ffd34d;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
+#aiMessages {
+  background: #080f24;
+  border: 1px solid #29385f;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 100px;
+  max-height: 350px;
+  overflow-y: auto;
+  margin-top: 15px;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.user-message {
+  background: #153d64;
+}
+
+.ai-message {
+  background: #202c4b;
+}
+
 #imagePreviewBox {
-  margin-top: 18px;
+  margin-top: 20px;
   text-align: center;
 }
 
 #generatedImage {
-  display: none;
   width: 100%;
-  max-width: 600px;
+  max-width: 650px;
   height: auto;
-  border-radius: 12px;
-  border: 1px solid #7563a5;
-  margin: auto;
-}
-
-#downloadButton {
-  display: none;
-  margin: 15px auto 0;
+  border-radius: 10px;
+  border: 1px solid #40547f;
+  margin: 12px auto;
 }
 
 footer {
   text-align: center;
+  background: #111a35;
   padding: 22px;
-  background: #111832;
-  color: #bbb;
-  margin-top: 30px;
+  margin-top: 35px;
+  color: #aabbdc;
 }
 
-@media(max-width: 500px) {
-  .input-area {
-    flex-direction: column;
+@media(max-width:600px) {
+  header h1 {
+    font-size: 22px;
   }
 
-  #sendButton {
-    width: 100%;
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .ai-card {
+    padding: 16px;
+  }
+
+  .ai-title {
+    font-size: 20px;
+  }
+
+  nav {
+    gap: 7px;
+  }
+
+  nav a {
+    font-size: 13px;
+    padding: 8px 10px;
   }
 }
 </style>
@@ -224,95 +248,149 @@ footer {
 <body>
 
 <header>
-  <h1>🤖 ZOGGGT CARTUN</h1>
-  <p>Artificial Intelligence Department</p>
+  <h1>🤖 ZOGGGT CARTUN AI</h1>
+  <p>Your Cartoon Creation Assistant</p>
 </header>
 
 <nav>
-  <a href="index.html">🏠 Home</a>
-  <a href="academy.html">🎓 Courses</a>
-  <a href="store.html">🛒 Shopping</a>
-  <a href="ai.html">🤖 AI</a>
-  <a href="reviews.html">⭐ Reviews</a>
-  <a href="contact.html">📞 Contact</a>
+  <a href="index.html">Home</a>
+  <a href="academy.html">Courses</a>
+  <a href="store.html">Shopping</a>
+  <a href="ai.html">AI</a>
+  <a href="reviews.html">Reviews</a>
+  <a href="contact.html">Contact</a>
 </nav>
 
 <section class="hero">
-  <h2>🤖 ZOGGGT AI 2.0</h2>
-  <p>Your Cartoon Course Assistant & Image Creator</p>
+  <h2>Welcome to ZOGGGT AI 2.0</h2>
+  <p>
+    Ask questions, create cartoon characters,
+    animals and beautiful backgrounds.
+  </p>
 </section>
 
 <main class="container">
 
-  <!-- OLD CHAT AI -->
+  <!-- CHAT AI -->
+
   <div class="ai-card">
 
-    <h2 class="ai-title">💬 Chat With ZOGGGT AI</h2>
+    <h2 class="ai-title">💬 ZOGGGT Chat AI</h2>
 
-    <div id="aiMessages">
-      <div class="message ai-message">
-        🤖 ZOGGGT AI: আসসালামু আলাইকুম! তোমার প্রশ্ন করো।
-      </div>
-    </div>
+    <p class="ai-help">
+      তোমার প্রশ্ন লেখো। ZOGGGT AI উত্তর দেওয়ার চেষ্টা করবে।
+    </p>
 
-    <div class="input-area">
-      <input
-        id="aiQuestion"
-        type="text"
-        placeholder="তোমার প্রশ্ন লেখো..."
-      >
-      <button id="sendButton" onclick="sendZoggGtQuestion()">
-        Send
-      </button>
-    </div>
+    <textarea
+      id="aiQuestion"
+      rows="3"
+      placeholder="তোমার প্রশ্ন এখানে লেখো..."
+    ></textarea>
+
+    <button id="sendButton" onclick="sendZoggGtQuestion()">
+      Send Message
+    </button>
+
+    <div id="aiMessages"></div>
 
   </div>
 
-  <!-- NEW IMAGE CREATOR -->
+
+  <!-- IMAGE CREATOR 2.0 -->
+
   <div class="ai-card">
 
-    <h2 class="ai-title">🎨 ZOGGGT AI Image Creator</h2>
+    <h2 class="ai-title">
+      🎨 ZOGGGT AI Image Creator 2.0
+    </h2>
 
     <p class="image-help">
-      তোমার পছন্দের ছবি কেমন হবে তা ইংরেজিতে লিখে Generate বাটনে চাপ দাও।
+      বাংলায় অথবা ইংরেজিতে তোমার মনের মতো ছবির সম্পূর্ণ বর্ণনা লেখো।
     </p>
 
     <label for="imageCategory">ছবির ধরন:</label>
-    <select id="imageCategory" class="image-select">
-      <option value="cartoon character">Cartoon Character</option>
-      <option value="animal character">Animal Character</option>
-      <option value="cartoon background">Cartoon Background</option>
+
+    <select id="imageCategory">
+      <option value="cartoon character">Character Creator</option>
+      <option value="animal character">Animal Creator</option>
+      <option value="cartoon background">Background Creator</option>
     </select>
 
     <label for="imageStyle">ছবির স্টাইল:</label>
-    <select id="imageStyle" class="image-select">
+
+    <select id="imageStyle">
       <option value="2D cartoon illustration">2D Cartoon</option>
       <option value="3D cartoon illustration">3D Cartoon</option>
       <option value="anime illustration">Anime</option>
-      <option value="colorful digital illustration">Digital Illustration</option>
+      <option value="colorful digital illustration">Digital Art</option>
     </select>
 
-    <label for="imagePrompt">তোমার ছবির বর্ণনা:</label>
+    <label for="imagePose">Character Pose:</label>
+
+    <select id="imagePose">
+      <option value="standing naturally">Standing</option>
+      <option value="sitting">Sitting</option>
+      <option value="walking">Walking</option>
+      <option value="running">Running</option>
+      <option value="pose described by the user">Custom Pose</option>
+    </select>
+
+    <label for="imageBackground">Background:</label>
+
+    <select id="imageBackground">
+      <option value="background described by the user">As described</option>
+      <option value="beautiful village">Village</option>
+      <option value="modern city">City</option>
+      <option value="beautiful green forest">Forest</option>
+      <option value="beautiful room interior">Room</option>
+      <option value="beautiful natural landscape">Nature</option>
+    </select>
+
+    <label for="imagePrompt">
+      তোমার ছবির সম্পূর্ণ বর্ণনা:
+    </label>
+
     <textarea
       id="imagePrompt"
-      class="image-description"
-      rows="4"
-      maxlength="800"
-      placeholder="Example: A cute cartoon boy wearing a blue shirt, standing in a beautiful garden..."
+      rows="6"
+      maxlength="1500"
+      placeholder="যেমন: একটি সুন্দর কার্টুন ছেলে, নীল জামা পরে গ্রামের রাস্তার পাশে দাঁড়িয়ে আছে। পিছনে সবুজ গাছ, সুন্দর বাড়ি ও নীল আকাশ..."
     ></textarea>
 
-    <button id="generateButton" onclick="generateZoggGtImage()">
+    <button
+      type="button"
+      onclick="enhanceImagePrompt()"
+    >
+      ✨ Enhance Prompt
+    </button>
+
+    <button
+      id="generateButton"
+      type="button"
+      onclick="generateZoggGtImage()"
+    >
       🎨 Generate Image
     </button>
 
     <p id="imageStatus"></p>
 
     <div id="imagePreviewBox">
-      <img id="generatedImage" alt="Generated image preview">
 
-      <button id="downloadButton" onclick="downloadZoggGtImage()">
+      <img
+        id="generatedImage"
+        alt="ZOGGGT CARTUN AI Generated Image"
+        style="display:none;"
+      >
+
+      <button
+        id="downloadButton"
+        type="button"
+        onclick="downloadZoggGtImage()"
+        style="display:none;"
+      >
         ⬇️ Download Image
       </button>
+
     </div>
 
   </div>
@@ -323,8 +401,12 @@ footer {
   <p>© 2026 ZOGGGT CARTUN. All Rights Reserved.</p>
 </footer>
 
+
 <script>
-/* OLD CHAT AI - KEPT INTACT */
+
+/* ==================================
+   ZOGGGT CHAT AI
+================================== */
 
 async function sendZoggGtQuestion() {
 
@@ -339,11 +421,13 @@ async function sendZoggGtQuestion() {
   const question = document.createElement("div");
   question.className = "message user-message";
   question.textContent = "তুমি: " + questionText;
+
   messages.appendChild(question);
 
   const reply = document.createElement("div");
   reply.className = "message ai-message";
   reply.textContent = "🤖 ZOGGGT AI: উত্তর খুঁজছি...";
+
   messages.appendChild(reply);
 
   input.value = "";
@@ -356,9 +440,11 @@ async function sendZoggGtQuestion() {
       "https://runimzo-toons.vercel.app/api/chat",
       {
         method: "POST",
+
         headers: {
           "Content-Type": "application/json"
         },
+
         body: JSON.stringify({
           question: questionText,
           course: "combo"
@@ -372,7 +458,7 @@ async function sendZoggGtQuestion() {
 
     try {
       data = JSON.parse(raw);
-    } catch (e) {
+    } catch (error) {
       throw new Error(
         "HTTP " + response.status +
         " | Server response: " + raw.slice(0, 200)
@@ -389,7 +475,7 @@ async function sendZoggGtQuestion() {
 
   } catch (error) {
 
-    console.error("ZOGGGT AI ERROR:", error);
+    console.error("CHAT AI ERROR:", error);
 
     reply.textContent =
       "ZOGGGT AI ERROR: " + error.message;
@@ -400,85 +486,184 @@ async function sendZoggGtQuestion() {
     messages.scrollTop = messages.scrollHeight;
 
   }
+
 }
+
 
 document.getElementById("aiQuestion").addEventListener(
   "keydown",
   function(event) {
-    if (event.key === "Enter") {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
       sendZoggGtQuestion();
     }
+
   }
 );
 
 
-/* NEW ZOGGGT IMAGE CREATOR */
+/* ==================================
+   IMAGE CREATOR 2.0
+================================== */
 
 const IMAGE_API =
   "https://zogggt-cartun-ai.klashindi.workers.dev/";
 
 let currentImageUrl = "";
 
+
+/* PROMPT ENHANCER */
+
+function enhanceImagePrompt() {
+
+  const input = document.getElementById("imagePrompt");
+  const status = document.getElementById("imageStatus");
+
+  const userPrompt = input.value.trim();
+
+  if (!userPrompt) {
+
+    status.textContent =
+      "আগে ছবির বর্ণনা লেখো।";
+
+    return;
+  }
+
+  const enhancedPrompt =
+    userPrompt +
+    ". Create a detailed illustration. " +
+    "Follow the user's description as closely as possible. " +
+    "Pay attention to the character's appearance, " +
+    "clothing, facial features, colors, pose, " +
+    "environment and background. " +
+    "Use a clear and balanced composition.";
+
+  input.value = enhancedPrompt.slice(0, 1500);
+
+  status.textContent =
+    "✨ Prompt সাজানো হয়েছে! এবার Generate চাপো।";
+
+}
+
+
+/* GENERATE IMAGE */
+
 async function generateZoggGtImage() {
 
-  const promptInput = document.getElementById("imagePrompt");
-  const category = document.getElementById("imageCategory").value;
-  const style = document.getElementById("imageStyle").value;
-  const button = document.getElementById("generateButton");
-  const status = document.getElementById("imageStatus");
-  const image = document.getElementById("generatedImage");
-  const downloadButton = document.getElementById("downloadButton");
+  const promptInput =
+    document.getElementById("imagePrompt");
+
+  const category =
+    document.getElementById("imageCategory").value;
+
+  const style =
+    document.getElementById("imageStyle").value;
+
+  const pose =
+    document.getElementById("imagePose").value;
+
+  const background =
+    document.getElementById("imageBackground").value;
+
+  const button =
+    document.getElementById("generateButton");
+
+  const status =
+    document.getElementById("imageStatus");
+
+  const image =
+    document.getElementById("generatedImage");
+
+  const downloadButton =
+    document.getElementById("downloadButton");
 
   const userPrompt = promptInput.value.trim();
 
   if (!userPrompt) {
-    status.textContent = "আগে ছবির বর্ণনা লেখো।";
+
+    status.textContent =
+      "আগে ছবির বর্ণনা লেখো।";
+
+    return;
+  }
+
+  if (userPrompt.length > 1500) {
+
+    status.textContent =
+      "ছবির বর্ণনা ১৫০০ অক্ষরের মধ্যে রাখো।";
+
     return;
   }
 
   const finalPrompt =
-    "Create a high quality " + style +
-    " of " + category + ". " +
-    userPrompt +
-    ". Clean composition, beautiful colors, detailed artwork.";
+    "Create a high quality " + style + ". " +
+    "Image category: " + category + ". " +
+    "Character pose: " + pose + ". " +
+    "Background: " + background + ". " +
+    "User's complete description: " + userPrompt + ". " +
+    "Follow the user's requested details as closely as possible. " +
+    "Create a visually clear and detailed composition.";
 
   button.disabled = true;
   button.textContent = "⏳ Creating...";
-  status.textContent = "🤖 ZOGGGT AI ছবি তৈরি করছে। একটু অপেক্ষা করো...";
+
+  status.textContent =
+    "🤖 ZOGGGT CARTUN AI ছবি তৈরি করছে। অপেক্ষা করো...";
+
   image.style.display = "none";
   downloadButton.style.display = "none";
 
+  currentImageUrl = "";
+
   try {
 
-    const response = await fetch(IMAGE_API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        prompt: finalPrompt
-      })
-    });
+    const response = await fetch(
+      IMAGE_API,
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          prompt: finalPrompt
+        })
+      }
+    );
 
     const raw = await response.text();
 
     let data;
 
     try {
+
       data = JSON.parse(raw);
+
     } catch (error) {
+
       throw new Error(
         "Server response বুঝতে সমস্যা হয়েছে: " +
         raw.slice(0, 200)
       );
+
     }
 
     if (!response.ok || !data.success) {
-      throw new Error(data.error || "Image generation failed");
+
+      throw new Error(
+        data.error || "Image generation failed"
+      );
+
     }
 
     if (!data.image || typeof data.image !== "string") {
-      throw new Error("AI কোনো ছবি পাঠায়নি।");
+
+      throw new Error(
+        "AI কোনো ছবি পাঠায়নি।"
+      );
+
     }
 
     currentImageUrl = data.image.startsWith("data:")
@@ -486,13 +671,21 @@ async function generateZoggGtImage() {
       : "data:image/jpeg;base64," + data.image;
 
     image.onload = function() {
-      status.textContent = "✅ ছবি তৈরি হয়েছে!";
+
       image.style.display = "block";
-      downloadButton.style.display = "block";
+
+      downloadButton.style.display = "inline-block";
+
+      status.textContent =
+        "✅ তোমার ছবি তৈরি হয়েছে!";
+
     };
 
     image.onerror = function() {
-      status.textContent = "ছবি দেখানো যাচ্ছে না। Worker-এর response পরীক্ষা করতে হবে।";
+
+      status.textContent =
+        "❌ ছবি দেখানো যাচ্ছে না। Backend পরীক্ষা করতে হবে।";
+
     };
 
     image.src = currentImageUrl;
@@ -501,18 +694,24 @@ async function generateZoggGtImage() {
 
     console.error("IMAGE CREATOR ERROR:", error);
 
-    status.textContent = "❌ Error: " + error.message;
+    status.textContent =
+      "❌ Error: " + error.message;
 
   } finally {
 
     button.disabled = false;
-    button.textContent = "🎨 Generate Image";
+
+    button.textContent =
+      "🎨 Generate Image";
 
   }
+
 }
 
 
-/* DOWNLOAD IMAGE */
+/* ==================================
+   DOWNLOAD IMAGE
+================================== */
 
 function downloadZoggGtImage() {
 
@@ -521,13 +720,18 @@ function downloadZoggGtImage() {
   const link = document.createElement("a");
 
   link.href = currentImageUrl;
-  link.download = "ZOGGGT-CARTUN-AI-IMAGE.jpg";
+
+  link.download =
+    "ZOGGGT-CARTUN-AI-IMAGE.jpg";
 
   document.body.appendChild(link);
+
   link.click();
+
   link.remove();
 
 }
+
 </script>
 
 </body>
