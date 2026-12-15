@@ -57,3 +57,84 @@ footer{text-align:center;padding:25px;color:#aaa}
     <a href="ai.html" style="background:#6045c5;color:white;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:bold;">🤖 Explore AI</a>
   </div>
 </div>
+
+<style>
+/* ZOGGGT CARTUN Responsive Design */
+
+nav a {
+  display: inline-block;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+nav a:hover {
+  background: #392078;
+}
+
+.hero h1 {
+  font-size: clamp(25px, 5vw, 36px) !important;
+}
+
+.hero p {
+  line-height: 1.7;
+}
+
+.hero a {
+  display: inline-block;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 15px 8px;
+  }
+
+  nav {
+    gap: 5px !important;
+    padding: 10px !important;
+  }
+
+  nav a {
+    padding: 9px 7px !important;
+    font-size: 13px;
+  }
+
+  .hero {
+    margin: 10px !important;
+    padding: 35px 12px !important;
+  }
+
+  .hero h1 {
+    font-size: 26px !important;
+  }
+
+  .hero h2 {
+    font-size: 20px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .hero a {
+    padding: 11px 13px !important;
+    font-size: 13px;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 10px;
+  }
+}
+
+@media (min-width: 768px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>
+
+</body>
+</html>
