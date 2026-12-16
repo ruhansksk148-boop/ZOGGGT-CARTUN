@@ -136,5 +136,187 @@ nav a:hover {
 }
 </style>
 
+<!-- ===== ZOGGGT CARTUN HAPPY NEW YEAR FREE COURSE OFFER ===== -->
+
+<style>
+#zgNewYearOffer {
+  margin: 18px;
+  padding: 24px 15px;
+  border-radius: 18px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg,#170b35,#8b1d86,#e83e87);
+  border: 2px solid #ffd700;
+  box-shadow: 0 5px 22px #0008;
+}
+#zgNewYearOffer .zg-banner {
+  padding: 15px 8px;
+  margin-bottom: 18px;
+  border-radius: 13px;
+  background: linear-gradient(90deg,#ffcc00,#ff7b00,#ffcc00);
+  color: #24103c;
+}
+#zgNewYearOffer h2 {
+  color: #ffe36e;
+  font-size: 27px;
+  margin: 12px 0;
+}
+#zgNewYearOffer h3 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+#zgNewYearOffer p {
+  line-height: 1.7;
+}
+#zgNewYearOffer .zg-free {
+  color: #80ffb4;
+  font-size: 27px;
+  font-weight: bold;
+}
+#zgNewYearOffer .zg-timer {
+  background: #170d2c;
+  border: 1px solid #b66cff;
+  border-radius: 12px;
+  padding: 14px 8px;
+  margin: 13px 0;
+}
+#zgNewYearOffer .zg-time {
+  font-size: 21px;
+  font-weight: bold;
+  color: #ffe36e;
+  margin-top: 8px;
+}
+#zgNewYearOffer .zg-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+#zgNewYearOffer .zg-btn {
+  display: inline-block;
+  padding: 13px 18px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+  color: white;
+}
+#zgNewYearOffer .zg-whatsapp {
+  background: #16b95b;
+}
+#zgNewYearOffer .zg-join {
+  background: #ffb900;
+  color: #24103c;
+}
+#zgNewYearOffer .zg-note {
+  font-size: 12px;
+  color: #e8dafa;
+}
+@media(max-width:600px) {
+  #zgNewYearOffer { margin: 10px; padding: 18px 10px; }
+  #zgNewYearOffer h2 { font-size: 23px; }
+  #zgNewYearOffer .zg-time { font-size: 17px; }
+}
+</style>
+
+<section id="zgNewYearOffer">
+
+  <div class="zg-banner">
+    <h1>🎉 HAPPY NEW YEAR 2027 🎉</h1>
+    <h3>Special Free Course Celebration!</h3>
+  </div>
+
+  <h2>🎨 HUMAN CARTOON FULL COURSE</h2>
+
+  <p>
+    Learn Human Cartoon Animation with our complete course.
+  </p>
+
+  <div class="zg-free">100% FREE — ₹0</div>
+
+  <h3>📚 All 89 Lessons Available</h3>
+
+  <p>
+    Get access to all 89 lessons during this special offer.
+  </p>
+
+  <div class="zg-timer">
+    <h3>⏳ Course Starting Countdown</h3>
+    <p>Course starts: 20 December 2026</p>
+    <div class="zg-time" id="zgStartTimer">Loading...</div>
+  </div>
+
+  <div class="zg-timer">
+    <h3>🔥 Free Offer Expiry Countdown</h3>
+    <p>Offer ends: 18 January 2027</p>
+    <div class="zg-time" id="zgEndTimer">Offer starts after course launch</div>
+  </div>
+
+  <p id="zgOfferStatus">Get ready for the free course!</p>
+
+  <div class="zg-buttons">
+    <a class="zg-btn zg-whatsapp"
+       href="https://wa.me/918282892204?text=Hello%20ZOGGGT%20CARTUN!%20I%20want%20to%20join%20the%20Happy%20New%20Year%202027%20Human%20Cartoon%20Free%20Course.%20Please%20tell%20me%20how%20to%20register%20and%20get%20access%20to%20all%2089%20lessons."
+       target="_blank" rel="noopener">
+       📱 WhatsApp Now
+    </a>
+
+    <a class="zg-btn zg-join" href="login.html">
+       🎓 Join Free Course
+    </a>
+  </div>
+
+  <p class="zg-note">
+    Special 30-day offer | 20 December 2026 – 18 January 2027
+  </p>
+
+</section>
+
+<script>
+(function () {
+  const startDate = new Date("2026-12-20T00:00:00+05:30").getTime();
+  const endDate = new Date("2027-01-19T00:00:00+05:30").getTime();
+
+  const startBox = document.getElementById("zgStartTimer");
+  const endBox = document.getElementById("zgEndTimer");
+  const statusBox = document.getElementById("zgOfferStatus");
+
+  function formatTime(ms) {
+    const days = Math.floor(ms / 86400000);
+    const hours = Math.floor((ms % 86400000) / 3600000);
+    const minutes = Math.floor((ms % 3600000) / 60000);
+    const seconds = Math.floor((ms % 60000) / 1000);
+
+    return days + " Days : " + hours + " Hours : " +
+           minutes + " Minutes : " + seconds + " Seconds";
+  }
+
+  function updateOfferTimers() {
+    const now = Date.now();
+
+    if (now < startDate) {
+      startBox.textContent = formatTime(startDate - now);
+      endBox.textContent = "Course শুরু হওয়ার পর চালু হবে";
+      statusBox.textContent = "🎉 Free Course শুরু হতে আর বেশি দেরি নেই!";
+    } 
+    else if (now < endDate) {
+      startBox.textContent = "🎉 COURSE STARTED!";
+      endBox.textContent = formatTime(endDate - now);
+      statusBox.textContent = "✅ Free Course Offer এখন চলছে!";
+    } 
+    else {
+      startBox.textContent = "Course Started";
+      endBox.textContent = "OFFER ENDED";
+      statusBox.textContent = "এই Free Course Offer-এর সময় শেষ হয়েছে।";
+    }
+  }
+
+  updateOfferTimers();
+  setInterval(updateOfferTimers, 1000);
+})();
+</script>
+
+<!-- ===== END OF HAPPY NEW YEAR OFFER ===== -->
+ 
 </body>
 </html>
